@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI History</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/"
+       class="nav-item">
+
+        🫀 BMI Calculator
+
+    </a>
+
+    <a href="/history"
+       class="nav-item active">
+
+        📈 History
+
+    </a>
+
+</nav>
+
+<div class="history-container">
+
+    <h1>📅 BMI History</h1>
+
+    <a href="/clear-history"
+       class="clear-btn"
+       onclick="return confirm('Yakin ingin menghapus semua riwayat?')">
+
+       🗑 Reset History
+
+    </a>
+
+    <div class="history-chart">
+
+        <canvas id="bmiChart"></canvas>
+
+    </div>
+
+    <div class="weekly-report-box">
+    <h2>📊 Weekly AI Report</h2>
+
+    <p>
+        {{ weekly_report }}
+    </p>
+    </div>
+
+    <h2>Record Details</h2>
+
+    <div class="record-grid">
+
+        {% for item in records %}
+
+        <div class="record-card">
+
+            <div class="record-top">
+
+                <span>{{ item.tanggal }}</span>
+
+                <span class="{{ item.color }}">
+                    {{ item.status }}
+                </span>
+
+            </div>
+
+            <h3>{{ item.bmi }}</h3>
+
+            <p>Weight: {{ item.berat }} kg</p>
+
+            <p>Height: {{ item.tinggi }} cm</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="summary-box">
+
+        <div>
+            <p>Total Records</p>
+            <h3>{{ total_records }}</h3>
+        </div>
+
+        <div>
+            <p>Latest BMI</p>
+            <h3>{{ latest_bmi }}</h3>
+        </div>
+
+        <div>
+            <p>BMI Change</p>
+            <h3>{{ bmi_change }}</h3>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+const labels = JSON.parse('{{ labels | tojson | safe }}');
+const bmiValues = JSON.parse('{{ bmi_values | tojson | safe }}');
+
+const ctx = document.getElementById("bmiChart");
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'BMI',
+            data: bmiValues,
+            tension: 0.3
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

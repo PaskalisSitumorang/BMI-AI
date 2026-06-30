@@ -1,0 +1,6 @@
+flask
+python-dotenv
+
+pandas
+scikit-learn
+joblib

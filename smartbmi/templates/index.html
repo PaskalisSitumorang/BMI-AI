@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart BMI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-item active">
+            🫀 BMI Calculator
+        </div>
+
+        <a href="/history" class="nav-item">
+            📈 History
+        </a>
+    </nav>
+
+    <div class="main-container">
+
+        <div class="bmi-card">
+
+            <h1>🧮 Smart BMI Calculator</h1>
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label>Umur</label>
+                    <input type="number"
+                           name="umur"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tinggi (cm)</label>
+                    <input type="number"
+                           name="tinggi"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Berat (kg)</label>
+                    <input type="number"
+                           name="berat"
+                           required>
+                </div>
+
+                <label>Jenis Kelamin</label>
+
+                <div class="gender-group">
+
+                    <input type="radio"
+                           id="male"
+                           name="jk"
+                           value="L"
+                           checked hidden>
+
+                    <label for="male"
+                           class="gender-btn">
+                        ♂ Laki-laki
+                    </label>
+
+
+                    <input type="radio"
+                           id="female"
+                           name="jk"
+                           value="P"
+                           hidden>
+
+                    <label for="female"
+                           class="gender-btn">
+                        ♀ Perempuan
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="calculate-btn">
+
+                    📊 Hitung BMI
+
+                </button>
+
+            </form>
+
+            {% if hasil %}
+
+            <div class="result-card">
+
+                <p>Nilai BMI Anda</p>
+
+                <h2>{{ hasil.kategori }}</h2>
+
+            </div>
+
+            <div class="ai-card">
+
+                <h3>💡 AI Health Insights</h3>
+
+                {% if hasil.rekomendasi %}
+
+                    <div class="section">
+                        <h4>🍽 Makanan</h4>
+
+                        <ul>
+                            {% for item in hasil.rekomendasi.makanan %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+
+                    <div class="section">
+                        <h4>🏃 Olahraga</h4>
+
+                        <ul>
+                            {% for item in hasil.rekomendasi.olahraga %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+
+                    <div class="section">
+                        <h4>💡 Tips</h4>
+
+                        <ul>
+                            {% for item in hasil.rekomendasi.tips %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="meal-plan-box">
+
+    <h3>🍽 Meal Plan Harian</h3>
+
+    <div class="meal-section">
+        <h4>🌅 Sarapan</h4>
+        <ul>
+            {% for item in hasil.rekomendasi.meal_plan.sarapan %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="meal-section">
+        <h4>☀️ Makan Siang</h4>
+        <ul>
+            {% for item in hasil.rekomendasi.meal_plan.makan_siang %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="meal-section">
+        <h4>🌙 Makan Malam</h4>
+        <ul>
+            {% for item in hasil.rekomendasi.meal_plan.makan_malam %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
